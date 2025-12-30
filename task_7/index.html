@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 7 | Drip Effect</title>
+    <style>
+        body {
+            margin: 0;
+            background: black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            filter: url('#goo');
+        }
+
+        .bar {
+            position: absolute;
+            width: 300px;
+            height: 50px;
+            background: white;
+            border-radius: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .top-bar {
+            top: 100px;
+        }
+
+        .bottom-bar {
+            bottom: 100px;
+        }
+
+        .drip {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 100px;
+            /* Animation for the drop moving down and back up */
+            animation: moveDrip 2s ease-in-out infinite;
+        }
+
+        @keyframes moveDrip {
+
+            0%,
+            100% {
+                top: 100px;
+            }
+
+            50% {
+                top: 260px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="bar top-bar"></div>
+        <div class="drip"></div>
+        <div class="bar bottom-bar"></div>
+    </div>
+
+    <svg xmlns="http://www.w3.org/2000/svg" version="1.1" style="display:none;">
+        <defs>
+            <filter id="goo">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+                <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7"
+                    result="goo" />
+                <feBlend in="SourceGraphic" in2="goo" />
+            </filter>
+        </defs>
+    </svg>
+
+</body>
+
+</html>

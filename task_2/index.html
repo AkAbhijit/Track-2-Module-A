@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 2 | Input Components</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- AUTOCOMPLETE -->
+    <div>
+      <div class="section-title">Autocomplete Input</div>
+      <input list="brands" placeholder="Select bike brand">
+      <datalist id="brands">
+        <option value="Specialized">
+        <option value="Trek">
+        <option value="Giant">
+        <option value="Cannondale">
+        <option value="Orbea">
+      </datalist>
+    </div>
+    <br>
+    <!-- ANIMATED PLACEHOLDER -->
+    <div class="field">
+      <input type="text" placeholder=" " required>
+      <label>Animated Placeholder</label>
+    </div>
+
+    <br>
+
+    <!-- PASSWORD STRENGTH -->
+    <div class="password-card">
+      <h2>Unique Password Strength<br>Indicator</h2>
+
+      <div class="input-box" id="box">
+        <input type="password" id="password" placeholder="Password">
+        <span class="toggle" onclick="toggle()">DISPLAY</span>
+      </div>
+
+      <div class="bars">
+        <div class="bar red"></div>
+        <div class="bar yellow"></div>
+        <div class="bar green"></div>
+      </div>
+
+      <div class="status" id="status">Enter your password</div>
+    </div>
+    <br>
+    <!-- TEXT TO SPEECH -->
+    <div>
+      <div class="section-title">Text to Speech</div>
+      <div class="tts">
+        <input id="ttsText" placeholder="Type something">
+        <button onclick="speak()">🔊</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+
+    const pwd = document.getElementById("password");
+    const bars = document.querySelectorAll(".bar");
+    const statusText = document.getElementById("status");
+    const box = document.getElementById("box");
+
+    pwd.addEventListener("input", () => {
+      const v = pwd.value;
+      let score = 0;
+
+      if (v.length >= 6) score++;
+      if (/[A-Z]/.test(v)) score++;
+      if (/\d/.test(v)) score++;
+      if (/[^A-Za-z0-9]/.test(v)) score++;
+
+      bars.forEach(b => b.classList.remove("active"));
+
+      if (score <= 1) {
+        bars[0].classList.add("active");
+        statusText.textContent = "Your password is weak";
+        statusText.className = "status weak";
+        box.style.borderColor = "#ef4444";
+      } else if (score <= 3) {
+        bars[0].classList.add("active");
+        bars[1].classList.add("active");
+        statusText.textContent = "Your password is medium";
+        statusText.className = "status medium";
+        box.style.borderColor = "#f59e0b";
+      } else {
+        bars.forEach(b => b.classList.add("active"));
+        statusText.textContent = "Your password is strong";
+        statusText.className = "status strong";
+        box.style.borderColor = "#22c55e";
+      }
+    });
+
+    function toggle() {
+      pwd.type = pwd.type === "password" ? "text" : "password";
+    }
+
+    /* TEXT TO SPEECH */
+    function speak() {
+      const text = document.getElementById("ttsText").value;
+      if (!text) return;
+      speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+    }
+  </script>
+
+</body>
+
+</html>

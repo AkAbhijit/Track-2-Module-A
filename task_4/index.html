@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Task 4 | Toggle</title>
+	<style>
+		body {
+			margin: 0;
+			height: 100vh;
+			background: #e9e9e9;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+
+		.toggle {
+			width: 130px;
+			height: 60px;
+			border-radius: 50px;
+			background: #50b6ff;
+			/* Day Blue */
+			position: relative;
+			cursor: pointer;
+			transition: background 0.5s ease;
+			overflow: hidden;
+			box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.1);
+		}
+
+		.orb {
+			position: absolute;
+			width: 44px;
+			height: 44px;
+			border-radius: 50%;
+			background: #ffce44;
+			/* Sun Yellow */
+			top: 8px;
+			left: 78px;
+			/* Start at right */
+			transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+			z-index: 2;
+		}
+
+		/* Moon Shadow (Crescent effect) */
+		.orb::after {
+			content: "";
+			position: absolute;
+			width: 44px;
+			height: 44px;
+			background: #2b2b2b;
+			/* Matches Night Background */
+			border-radius: 50%;
+			top: -10px;
+			left: 12px;
+			opacity: 0;
+			transition: opacity 0.3s ease;
+		}
+
+		/* ===== CLOUD (Using your SVG) ===== */
+		.cloud {
+			position: absolute;
+			width: 60px;
+			border-radius: 20px;
+			bottom: -16px;
+			left: -16px;
+			right: 14px;
+			transition: all .6s ease;
+		}
+
+		/* ===== STARS ===== */
+		.stars {
+			position: absolute;
+			width: 100%;
+			height: 100%;
+			top: 0;
+			left: 0;
+			opacity: 0;
+			transition: opacity 0.4s ease;
+		}
+
+		.star {
+			position: absolute;
+			background: #fff;
+			border-radius: 50%;
+		}
+
+		.s1 {
+			width: 8px;
+			height: 8px;
+			top: 15px;
+			left: 90px;
+		}
+
+		.s2 {
+			width: 6px;
+			height: 6px;
+			top: 35px;
+			left: 85px;
+		}
+
+		.s3 {
+			width: 7px;
+			height: 7px;
+			top: 24px;
+			left: 108px;
+		}
+
+		.toggle.night {
+			background: #2b2b2b;
+		}
+
+		.toggle.night .orb {
+			left: 8px;
+			background: #fdfdfd;
+		}
+
+		.toggle.night .orb::after {
+			opacity: 1;
+		}
+
+		.toggle.night .cloud {
+			transform: translateY(60px);
+			opacity: 0;
+		}
+
+		.toggle.night .stars {
+			opacity: 1;
+		}
+	</style>
+</head>
+
+<body>
+
+	<div class="toggle" id="toggle">
+		<div class="orb"></div>
+
+		<div class="stars">
+			<div class="star s1"></div>
+			<div class="star s2"></div>
+			<div class="star s3"></div>
+		</div>
+
+		<svg viewBox="0 0 16 16" class="cloud">
+			<path transform="matrix(.77976 0 0 .78395-299.99-418.63)" fill="#fff"
+				d="m391.84 540.91c-.421-.329-.949-.524-1.523-.524-1.351 0-2.451 1.084-2.485 2.435-1.395.526-2.388 1.88-2.388 3.466 0 1.874 1.385 3.423 3.182 3.667v.034h12.73v-.006c1.775-.104 3.182-1.584 3.182-3.395 0-1.747-1.309-3.186-2.994-3.379.007-.106.011-.214.011-.322 0-2.707-2.271-4.901-5.072-4.901-2.073 0-3.856 1.202-4.643 2.925">
+			</path>
+		</svg>
+	</div>
+
+	<script>
+		const toggle = document.getElementById("toggle");
+		toggle.addEventListener("click", () => {
+			toggle.classList.toggle("night");
+		});
+	</script>
+
+</body>
+
+</html>

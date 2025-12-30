@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>India Skills 2025 - Module A</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #333;
+            --primary-accent: #725ac1;
+        }
+        body {
+            font-family: sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .task-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .task-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.2s;
+        }
+        .task-card:hover {
+            transform: translateY(-5px);
+        }
+        .task-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            background: #ddd;
+        }
+        .task-card-content {
+            padding: 15px;
+        }
+        .task-card h2 {
+            font-size: 1.2rem;
+            margin: 0 0 10px 0;
+        }
+        .task-link {
+            display: inline-block;
+            text-decoration: none;
+            color: var(--primary-accent);
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Track 2 [ Abhijit Kirtunia ]</h1>
+        <p>Module A - Mini Speed Test Project</p>
+    </header>
+
+    <main>
+        <section class="task-grid" aria-label="Project Tasks">
+            <article class="task-card">
+                <img src="./public/1.png" alt = "Scratch Card Thumbnail">
+                <div class="task-card-content">
+                    <h2>Task 1: Scratch Card Website</h2>
+                    <p>Mobile promo code distribution system.</p>
+                    <a href="task_1/index.html" class="task-link">View Project &rarr;</a>
+                </div>
+            </article>
+
+            <article class="task-card">
+                <img src="./public/2.png" alt="Custom Inputs Thumbnail">
+                <div class="task-card-content">
+                    <h2>Task 2: Custom Inputs</h2>
+                    <p>Autocomplete, animated, and complex inputs.</p>
+                    <a href="task_2/index.html" class="task-link">View Project &rarr;</a>
+                </div>
+            </article>
+
+            <article class="task-card">
+                <img src="./public/3.png" alt="Animated Button Thumbnail">
+                <div class="task-card-content">
+                    <h2>Task 3: Animated Button</h2>
+                    <p>Stylized button with custom animation.</p>
+                    <a href="task_3/index.html" class="task-link">View Project &rarr;</a>
+                </div>
+            </article>
+
+            <article class="task-card">
+                <img src="./public/4.png" alt="Custom Switch Thumbnail">
+                <div class="task-card-content">
+                    <h2>Task 4: Custom Switch</h2>
+                    <p>Functional switch with video-matched animation.</p>
+                    <a href="task_4/index.html" class="task-link">View Project &rarr;</a>
+                </div>
+            </article>
+
+            <article class="task-card">
+                <img src="./public/5.png" alt="Loader Thumbnail">
+                <div class="task-card-content">
+                    <h2>Task 5: Loader</h2>
+                    <p>Custom CSS loader implementation.</p>
+                    <a href="task_5/index.html" class="task-link">View Project &rarr;</a>
+                </div>
+            </article>
+
+            <article class="task-card">
+                <img src="./public/6.png" alt="Tooltip Thumbnail">
+                <div class="task-card-content">
+                    <h2>Task 6: Tooltip</h2>
+                    <p>Animated tooltip implementation.</p>
+                    <a href="task_6/index.html" class="task-link">View Project &rarr;</a>
+                </div>
+            </article>
+
+            <article class="task-card">
+                <img src="./public/7.png" alt="REST API Thumbnail">
+                <div class="task-card-content">
+                    <h2>Task 7: Drip Effect</h2>
+                    <p>Drip Effect according to the video</p>
+                    <a href="task_7/index.html" class="task-link">View Endpoint Info &rarr;</a>
+                </div>
+            </article>
+
+             <article class="task-card">
+                <img src="./public/8.png" alt="REST API Thumbnail">
+                <div class="task-card-content">
+                    <h2>Task 8: REST API</h2>
+                    <p>Back-end user registration endpoint.</p>
+                    <a href="task_8/index.html" class="task-link">View Endpoint Info &rarr;</a>
+                </div>
+            </article>
+
+            <article class="task-card">
+                <img src="./public/9.png" alt="REST API Thumbnail">
+                <div class="task-card-content">
+                    <h2>Task 9: REST API</h2>
+                    <p>Back-end user login endpoint.</p>
+                    <a href="task_9/index.html" class="task-link">View Endpoint Info &rarr;</a>
+                </div>
+            </article>
+        </section>
+    </main>
+
+</body>
+</html>

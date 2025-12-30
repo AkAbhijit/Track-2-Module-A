@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scratch Card</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="top">
+            <svg class="bike" width="120" height="80" viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <g fill="none" stroke="#e6d9ad" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M30 48 L48 28 L78 34 L92 20" />
+                <path d="M48 28 L36 16" stroke="#d1b86a" />
+              </g>
+              <circle cx="28" cy="56" r="18" fill="#2d2f33" />
+              <circle cx="92" cy="56" r="18" fill="#2d2f33" />
+              <g transform="translate(0,0)">
+                <rect x="22" y="46" width="12" height="4" fill="#cfcfcf" rx="2" />
+                <rect x="86" y="46" width="12" height="4" fill="#cfcfcf" rx="2" />
+              </g>
+            </svg>
+        </div>
+
+        <h1 class="title">Scratch Card</h1>
+
+        <div class="scratch-container">
+            <div class="reward">
+                <h2 id="promoCode">******</h2>
+                <p id="promoDesc"></p>
+            </div>
+            <canvas id="scratchCanvas"></canvas>
+        </div>
+
+        <p id="statusText">Open scratch card!</p>
+
+        <button id="copyBtn" class="copy-btn" hidden>Copy promo code</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
